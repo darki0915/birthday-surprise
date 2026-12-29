@@ -1,18 +1,238 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Birthday Surprise</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise for Sister</title>
+
 <style>
-body{background:#111;color:white;text-align:center;font-family:Arial;padding-top:100px}
-h1{font-size:50px;color:#ff4d88}
-button{padding:15px 30px;font-size:20px;border:none;border-radius:30px;background:#ff4d88;color:white}
-#msg{display:none;font-size:28px;margin-top:30px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #773b80;
+  background: linear-gradient(135deg,
+  #ffb6d9, #c9b6ff, #a8e6ff, #fff0a8);
+  min-height: 100vh;
+}
+
+header {
+  padding: 35px 15px;
+}
+
+h1 {
+  color: #e52d83;
+  font-size: 32px;
+}
+
+.card {
+  background: white;
+  margin: 20px auto;
+  padding: 25px 15px;
+  width: 90%;
+  max-width: 480px;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px #8b5a9b35;
+}
+
+.cake {
+  font-size: 90px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 22px;
+  margin: 10px;
+  color: white;
+  background: linear-gradient(90deg,
+  #ff5eaa, #a56bff);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.gift {
+  font-size: 85px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.letter {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+footer {
+  padding: 25px;
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
+
 <body>
-<h1>🎂 Happy Birthday! 🎉</h1>
-<p>Tumhare liye ek chota sa surprise hai</p>
-<button onclick="document.getElementById('msg').style.display='block'">Click Karo</button>
-<div id="msg">Allah tumhe hamesha khush rakhe! ✨</div>
+
+<header>
+  <h1>🌈 Happy Birthday! 🎂</h1>
+  <h2>My Lovely Sister 💖</h2>
+  <p>A special surprise made just for you!</p>
+
+  <div class="cake">🎂</div>
+
+  <h2>Make a Wish! ✨</h2>
+  <p>May all your dreams come true!</p>
+</header>
+
+<div class="card">
+  <h2>🎁 Open Your Gift</h2>
+  <p>Tap the gift to see your surprise!</p>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+
+  <h2 id="giftMessage" class="hidden">
+    Surprise! 🎉💝
+    <br>
+    You are the best sister ever!
+  </h2>
+</div>
+
+<div class="card">
+  <h2>💌 A Letter For You</h2>
+
+  <button onclick="showLetter()">
+    Open My Letter
+  </button>
+
+  <div id="letter" class="letter hidden">
+    <h2>Dear Sister ❤️</h2>
+
+    <p>
+      Happy Birthday to my wonderful sister!
+      May Allah bless you with endless happiness,
+      good health, success and love.
+    </p>
+
+    <p>
+      Thank you for being such a special part
+      of my life. Keep smiling and shining.
+      You deserve all the beautiful things!
+    </p>
+
+    <h2>Lots of Love! 💗</h2>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📸 Our Beautiful Memories</h2>
+  <p>Some special moments together!</p>
+
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+    <img src="photo4.jpg" alt="Memory 4">
+  </div>
+</div>
+
+<div class="card">
+  <h2>🎵 Birthday Music</h2>
+
+  <button onclick="toggleMusic()" id="musicButton">
+    ▶ Play Music
+  </button>
+
+  <audio id="music" src="birthday.mp3" loop></audio>
+
+  <p>A little music for your special day! 🎶</p>
+</div>
+
+<footer>
+  <h2>🎈 Keep Smiling! 🎈</h2>
+  <p>Made with love by your sister ❤️</p>
+  <p>Happy Birthday! 🌸</p>
+</footer>
+
+<script>
+
+function openGift() {
+  document.getElementById("giftMessage")
+  .classList.remove("hidden");
+
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = ["💖","🎉","✨","🌸"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+
+function showLetter() {
+  document.getElementById("letter")
+  .classList.toggle("hidden");
+}
+
+function toggleMusic() {
+  let music = document.getElementById("music");
+  let button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.innerText = "⏸ Pause Music";
+    }).catch(() => {
+      alert("Please upload your birthday.mp3 music file first!");
+    });
+  } else {
+    music.pause();
+    button.innerText = "▶ Play Music";
+  }
+}
+
+</script>
+
 </body>
 </html>
+
