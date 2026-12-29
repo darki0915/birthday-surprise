@@ -1,5 +1,5 @@
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,28 +7,20 @@
 <title>Birthday Surprise for Sister</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   text-align: center;
   font-family: Arial, sans-serif;
   color: #773b80;
-  background: linear-gradient(135deg,
-  #ffb6d9, #c9b6ff, #a8e6ff, #fff0a8);
+  background: linear-gradient(135deg,#ffb6d9,#c9b6ff,#a8e6ff,#fff0a8);
   min-height: 100vh;
 }
 
-header {
-  padding: 35px 15px;
-}
+header { padding: 35px 15px; }
 
-h1 {
-  color: #e52d83;
-  font-size: 32px;
-}
+h1 { color: #e52d83; font-size: 32px; }
 
 .card {
   background: white;
@@ -55,8 +47,7 @@ button {
   padding: 14px 22px;
   margin: 10px;
   color: white;
-  background: linear-gradient(90deg,
-  #ff5eaa, #a56bff);
+  background: linear-gradient(90deg,#ff5eaa,#a56bff);
   font-size: 16px;
   cursor: pointer;
 }
@@ -66,9 +57,7 @@ button {
   cursor: pointer;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 .letter {
   line-height: 1.8;
@@ -88,23 +77,12 @@ button {
   border-radius: 15px;
 }
 
-footer {
-  padding: 25px;
+video {
+  width: 100%;
+  border-radius: 15px;
 }
 
-.heart {
-  position: fixed;
-  top: -30px;
-  pointer-events: none;
-  animation: fall 5s linear forwards;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
+footer { padding: 25px; }
 </style>
 </head>
 
@@ -114,9 +92,7 @@ footer {
   <h1>🌈 Happy Birthday! 🎂</h1>
   <h2>My Lovely Sister 💖</h2>
   <p>A special surprise made just for you!</p>
-
   <div class="cake">🎂</div>
-
   <h2>Make a Wish! ✨</h2>
   <p>May all your dreams come true!</p>
 </header>
@@ -124,38 +100,29 @@ footer {
 <div class="card">
   <h2>🎁 Open Your Gift</h2>
   <p>Tap the gift to see your surprise!</p>
-
   <div class="gift" onclick="openGift()">🎁</div>
-
   <h2 id="giftMessage" class="hidden">
-    Surprise! 🎉💝
-    <br>
+    Surprise! 🎉💝<br>
     You are the best sister ever!
   </h2>
 </div>
 
 <div class="card">
   <h2>💌 A Letter For You</h2>
-
-  <button onclick="showLetter()">
-    Open My Letter
-  </button>
+  <button onclick="showLetter()">Open My Letter</button>
 
   <div id="letter" class="letter hidden">
     <h2>Dear Sister ❤️</h2>
-
     <p>
       Happy Birthday to my wonderful sister!
       May Allah bless you with endless happiness,
       good health, success and love.
     </p>
-
     <p>
       Thank you for being such a special part
       of my life. Keep smiling and shining.
       You deserve all the beautiful things!
     </p>
-
     <h2>Lots of Love! 💗</h2>
   </div>
 </div>
@@ -163,7 +130,6 @@ footer {
 <div class="card">
   <h2>📸 Our Beautiful Memories</h2>
   <p>Some special moments together!</p>
-
   <div class="gallery">
     <img src="photo1.jpg" alt="Memory 1">
     <img src="photo2.jpg" alt="Memory 2">
@@ -173,15 +139,15 @@ footer {
 </div>
 
 <div class="card">
-  <h2>🎵 Birthday Music</h2>
+  <h2>🎥 A Special Video For You 💖</h2>
+  <p>Press play to watch your surprise!</p>
 
-  <button onclick="toggleMusic()" id="musicButton">
-    ▶ Play Music
-  </button>
+  <video id="birthdayVideo" controls playsinline preload="metadata">
+    <source src="44542ab7ddc7452ddfda92945f2b6d7f.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
 
-  <audio id="music" src="birthday.mp3" loop></audio>
-
-  <p>A little music for your special day! 🎶</p>
+  <p>Enjoy your special memories! 🎶</p>
 </div>
 
 <footer>
@@ -191,48 +157,16 @@ footer {
 </footer>
 
 <script>
-
 function openGift() {
   document.getElementById("giftMessage")
-  .classList.remove("hidden");
-
-  for (let i = 0; i < 30; i++) {
-    let heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerText = ["💖","🎉","✨","🌸"][
-      Math.floor(Math.random() * 4)
-    ];
-
-    heart.style.left = Math.random() * 100 + "vw";
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 5000);
-  }
+    .classList.remove("hidden");
 }
 
 function showLetter() {
   document.getElementById("letter")
-  .classList.toggle("hidden");
+    .classList.toggle("hidden");
 }
-
-function toggleMusic() {
-  let music = document.getElementById("music");
-  let button = document.getElementById("musicButton");
-
-  if (music.paused) {
-    music.play().then(() => {
-      button.innerText = "⏸ Pause Music";
-    }).catch(() => {
-      alert("Please upload your birthday.mp3 music file first!");
-    });
-  } else {
-    music.pause();
-    button.innerText = "▶ Play Music";
-  }
-}
-
 </script>
 
 </body>
 </html>
-
